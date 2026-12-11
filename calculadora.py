@@ -1,7 +1,7 @@
 while True:
     numero1 = float(input("digite o primeiro numero:"))
     numero2 = float(input("digite o segundo numero:"))
-    operação = input("digite a operação:")
+    operação = input("digite a operação:").strip.lower()
 
     if operação == "+" or operação == "adição":
         print(f"a resposta é:{numero1 + numero2}")
