@@ -8,7 +8,7 @@ num4 = random.randint(0,9)
 
 while True:
     print("Acerte todos os números para abrir o cadeado")
-    time.sleep
+    time.sleep(1.0)
     num1aposta = int(input("Primeiro número: "))
     num2aposta = int(input("Segundo número: "))
     num3aposta = int(input("Terceiro número: "))
