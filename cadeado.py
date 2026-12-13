@@ -21,7 +21,7 @@ while True:
     else:
         print("Vc errou,tente denovo")
         time.sleep(3.0)
-        continue
+        
 
     
                     
