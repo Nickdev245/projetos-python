@@ -1,25 +1,22 @@
 while True:
-    numero1 = float(input("digite o primeiro numero:"))
-    numero2 = float(input("digite o segundo numero:"))
-    operação = input("digite a operação:").strip.lower()
+    numero1 = float(input("digite o primeiro número: "))
+    numero2 = float(input("digite o segundo número: "))
+    operação = input("digite a operação").strip.lower()
 
-    if operação == "+" or operação == "adição":
-        print(f"a resposta é:{numero1 + numero2}")
+    try:
 
-    elif operação == "-" or operação == "subtração":
-        print(f"a resposta é:{numero1 - numero2}")
+        if operação == "+" or operação == "adição":
+            print(f"o resultado é:{numero1 + numero2}")
 
-    elif operação == "*" or operação == "multiplicação":
-        print(f"a resposta é:{numero1 * numero2}")
+        elif operação == "-" or operação == "subtração":
+            print(f"o resultado é:{numero1 - numero2}")
 
-    elif operação == "/" or operação == "divisão":
-        print(f"a resposta é{numero1 / numero2}")
+        elif operação == "/" or operação == "divisão":
+            print(f"o resultado é:{numero1 / numero2}")
 
-    elif operação == "/" and numero2 == 0:
-        print("não é possivel dividir por zero")
+        elif operação == "*" or operação == "multiplicação":
+            print(f"o resultado é:{numero1 * numero2}"}
 
-    elif operação == "sair":
-        break
-
-    else:
-        break
+    except ZeroDivisionError:
+            print("não é possível dividir por zero")
+            
