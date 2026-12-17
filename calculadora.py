@@ -19,7 +19,7 @@ while True:
             print(f"o resultado é:{numero1 * numero2}"}
 
         elif operação == "**" or operação == "potenciação":
-            if numero1 > 99999999:
+            if numero1 > 99999999 and numero2 > 100:
                 print("não podemos realizar essa operação")
         
             else: 
