@@ -1,16 +1,27 @@
 import requests
+import time
 
 while True:
-    cidade = input("digite sua cidade:")
 
-    geocodingapi = requests.get(f"https://geocoding-api.open-meteo.com/v1/search?name={cidade}&count=10&language=en&format=json")
+    try:
+    
+        cidade = input("digite sua cidade:")
 
-    lat = geocodingapi.json()["results"][0]["latitude"]
-    lon = geocodingapi.json()["results"][0]["longitude"]
+        if cidade == "sair"
+            break
 
-    weatherapi = requests.get(f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&hourly=temperature_2m&current=temperature_2m,wind_speed_10m")
+        geocodingapi = requests.get(f"https://geocoding-api.open-meteo.com/v1/search?name={cidade}&count=10&language=en&format=json")
 
-    temperatura = weatherapi.json()["current"]["temperature_2m"]
-    vlcvento = weatherapi.json()["current"]["wind_speed_10m"]
+        lat = geocodingapi.json()["results"][0]["latitude"]
+        lon = geocodingapi.json()["results"][0]["longitude"]
 
-    print(f"A temperatura atual é:{temperatura}C°,a velocidade do vento é {vlcvento}")
+        weatherapi = requests.get(f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&hourly=temperature_2m&current=temperature_2m,wind_speed_10m")
+
+        temperatura = weatherapi.json()["current"]["temperature_2m"]
+        vlcvento = weatherapi.json()["current"]["wind_speed_10m"]
+
+        print(f"A temperatura atual é:{temperatura}C°,a velocidade do vento é {vlcvento}")
+
+    except requests.exceptions.ConnectionError:
+        print("Vc está sem internet")
+        time.sleep(3.0)
