@@ -27,4 +27,6 @@ while True:
 
     except ZeroDivisionError:
             print("não é possível dividir por zero")
+    except TypeError:
+            print("digite um número válido")
             
