@@ -21,7 +21,10 @@ try:
     vlcvento = weatherapi.json()["current"]["wind_speed_10m"]
 
     print(f"A temperatura atual é:{temperatura}C°,a velocidade do vento é {vlcvento}")
+    time.sleep(5.0)
 
 except requests.exceptions.ConnectionError:
     print("Vc está sem internet")
     time.sleep(3.0)
+except KeyError:
+    print("Digite uma cidade válida")
